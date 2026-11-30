@@ -1,0 +1,111 @@
+{
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/auth/signup",
+      "auth_required": false,
+      "request_body": {
+        "email": "string (valid email)",
+        "password": "string"
+      },
+      "response_body": {
+        "access_token": "string",
+        "token_type": "bearer"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "auth_required": false,
+      "request_body": {
+        "email": "string (valid email)",
+        "password": "string"
+      },
+      "response_body": {
+        "access_token": "string",
+        "token_type": "bearer"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/documents/upload",
+      "auth_required": true,
+      "request_body": {
+        "file": "multipart/form-data (pdf | docx | txt, max 25MB)"
+      },
+      "response_body": {
+        "task_id": "string",
+        "status": "processing"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/documents",
+      "auth_required": true,
+      "request_body": null,
+      "response_body": [
+        {
+          "id": "int",
+          "filename": "string",
+          "status": "processing | ready | failed",
+          "created_at": "datetime (ISO 8601)"
+        }
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/documents/{document_id}",
+      "auth_required": true,
+      "request_body": null,
+      "response_body": {
+        "status": "deleted",
+        "document_id": "int"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/ask-document",
+      "auth_required": true,
+      "request_body": {
+        "question": "string",
+        "document_id": "int"
+      },
+      "response_body": {
+        "answer": "string",
+        "sources": ["string", "..."]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/ask-document/stream",
+      "auth_required": true,
+      "request_body": {
+        "question": "string",
+        "document_id": "int"
+      },
+      "response_body": "text/plain (streamed tokens, not JSON)"
+    },
+    {
+      "method": "GET",
+      "path": "/documents/status/{task_id}",
+      "auth_required": false,
+      "request_body": null,
+      "response_body": {
+        "status": "pending | done | failed",
+        "result": "object (present if done)",
+        "error": "string (present if failed)"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "auth_required": false,
+      "request_body": null,
+      "response_body": {
+        "status": "ok | degraded",
+        "db": "ok | error: <message>",
+        "redis": "ok | error: <message>"
+      }
+    }
+  ]
+}
