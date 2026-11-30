@@ -9,4 +9,4 @@ COPY . .
 
 EXPOSE 8000
 
-CMD [""sh", "-c", "echo PORT=$PORT && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}""]
+CMD ["sh", "-c", "celery -A app.core.celery_app worker --loglevel=info --pool=solo --concurrency=1 & uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
